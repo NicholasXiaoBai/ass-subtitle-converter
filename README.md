@@ -33,7 +33,7 @@
 
 ## 下载与使用
 
-1. 从 [GitHub Releases](../../releases) 下载 **ASSSubtitleConverter-v0.1.0-windows-x64.zip** 并解压。
+1. 从 [最新发布页](../../releases/latest) 下载 Windows x64 ZIP 并解压。
 2. 首次运行 **Setup-Tools.cmd**。脚本复用 PATH 中的组件，并从上游 GitHub Release 下载、校验缺少的组件。下载的组件放在解压目录的 bin 文件夹中。
 3. 打开 **ASSSubtitleConverter.exe**，拖入字幕，选择输出格式并点「开始转换」。转换在本机进行。
 

@@ -33,9 +33,8 @@ controls.DefSubclassProc.restype = LPRESULT
 
 
 class ExplorerDrop:
-    def __init__(self, root, targets, receive):
-        self.root = root
-        self.receive = receive
+    def __init__(self, root, targets, enqueue):
+        self.enqueue = enqueue
         self.windows = set()
         self.subclass = SUBCLASS_PROC(self.handle_message)
         self.number = id(self)
@@ -68,7 +67,9 @@ class ExplorerDrop:
             finally:
                 shell.DragFinish(wparam)
             if paths:
-                self.root.after_idle(self.receive, tuple(paths))
+                # A native window callback can run while Tcl owns the event loop.
+                # Calling Tk here would re-enter _tkinter with an active thread state.
+                self.enqueue(tuple(paths))
             return 0
         if message == WM_NCDESTROY:
             self.unregister(hwnd)

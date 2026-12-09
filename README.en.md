@@ -33,7 +33,7 @@ With [demo.ass](examples/demo.ass) at 1280×720 and 50 fps, direct ass2bdnxml v1
 
 ## Download and use
 
-1. Download **ASSSubtitleConverter-v0.1.0-windows-x64.zip** from [GitHub Releases](../../releases) and extract it.
+1. Download the Windows x64 ZIP from the [latest release](../../releases/latest) and extract it.
 2. Run **Setup-Tools.cmd** once. It reuses tools already on PATH, downloads missing ones from their upstream GitHub releases, and checks the hashes of downloaded archives. It puts the downloaded executables in the local bin folder.
 3. Open **ASSSubtitleConverter.exe**, add subtitles, select the output format, and start conversion. Rendering runs locally.
 

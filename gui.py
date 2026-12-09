@@ -3,7 +3,7 @@
 from dataclasses import replace
 import os
 from pathlib import Path
-from queue import Empty, Queue
+from queue import Empty, SimpleQueue
 import sys
 from threading import Thread
 import tkinter as tk
@@ -52,7 +52,7 @@ class ConverterWindow:
     def __init__(self, root):
         self.root = root
         self.paths = {}
-        self.events = Queue()
+        self.events = SimpleQueue()
         self.running = False
         self.follow_source = tk.BooleanVar(value=True)
         self.output = tk.StringVar()
@@ -85,7 +85,9 @@ class ConverterWindow:
         self.build_workspace()
         self.build_footer()
         self.update_output()
-        self.drop = ExplorerDrop(root, (self.dropzone, self.files), self.add_paths)
+        self.drop = ExplorerDrop(
+            root, (self.dropzone, self.files), lambda paths: self.events.put(("drop", paths))
+        )
         self.timer = root.after(100, self.read_events)
 
     def configure_style(self):
@@ -465,7 +467,9 @@ class ConverterWindow:
                 kind, value = self.events.get_nowait()
             except Empty:
                 break
-            if kind == "log":
+            if kind == "drop":
+                self.add_paths(value)
+            elif kind == "log":
                 self.append_log(value)
             elif kind == "status":
                 self.status.set(value)
